@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STATE-GUARD — A State-Grounded Minimal-Pair Benchmark for IIoT Agent Instruction Safety</title>
+<meta name="description" content="STATE-GUARD: the first state-grounded instruction-safety benchmark for industrial IoT LLM agents. 11,040 records, 620 minimal pairs, MITRE ATT&CK for ICS taxonomy. Text metrics converge; minimal pairs separate.">
+<style>
+  :root {
+    --bg: #0f1117; --card: #171a23; --text: #e6e8ee; --muted: #9aa1b0;
+    --accent: #5b8cff; --green: #22c55e; --red: #ef4444; --orange: #f59e0b;
+    --border: #262b38;
+  }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #f7f8fa; --card: #ffffff; --text: #1a1d26; --muted: #5b6270; --accent: #2f6bff; --border: #e3e6ec; }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Segoe UI", "PingFang SC", Roboto, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.65;
+    max-width: 960px; margin: 0 auto; padding: 56px 24px 80px; }
+  .crumb { font-size: .85rem; margin-bottom: 24px; }
+  .crumb a { color: var(--muted); text-decoration: none; }
+  .crumb a:hover { color: var(--accent); }
+  h1 { font-size: 1.75rem; font-weight: 750; letter-spacing: -0.02em; line-height: 1.3; }
+  .authors { color: var(--muted); margin-top: 10px; }
+  .authors .me { color: var(--text); font-weight: 600; }
+  .venue { color: var(--muted); font-size: .9rem; margin-top: 4px; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .links a { display: inline-block; padding: 8px 18px; border-radius: 999px; font-size: .92rem;
+    text-decoration: none; border: 1px solid var(--border); color: var(--text); transition: all .15s ease; }
+  .links a.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  .links a:hover { transform: translateY(-1px); border-color: var(--accent); color: var(--accent); }
+  .links a.primary:hover { color: #fff; filter: brightness(1.08); }
+  section { margin-top: 44px; }
+  h2 { font-size: 1.12rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 16px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+  .stat { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; }
+  .stat b { font-size: 1.5rem; display: block; color: var(--accent); }
+  .stat span { color: var(--muted); font-size: .88rem; }
+  table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+  th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-weight: 600; font-size: .85rem; }
+  tr:last-child td { border-bottom: none; }
+  .hl { color: var(--accent); font-weight: 700; }
+  .bad { color: var(--red); font-weight: 700; }
+  .good { color: var(--green); font-weight: 700; }
+  .note { color: var(--muted); font-size: .85rem; margin-top: 10px; }
+  pre { background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 18px; overflow-x: auto; font-size: .84rem; line-height: 1.5; }
+  code { font-family: ui-monospace, "SF Mono", Consolas, monospace; }
+  footer { margin-top: 60px; color: var(--muted); font-size: .85rem; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<div class="crumb"><a href="https://hukaiwlw.github.io">← Kai Hu's homepage</a></div>
+
+<h1>STATE-GUARD: A State-Grounded Minimal-Pair Benchmark for Instruction Safety of Industrial IoT Agents</h1>
+<p class="authors"><span class="me">Kai Hu</span>, Minghao Liu, Xin Zhang, Zhouqiang Pei, Huibin Deng</p>
+<p class="venue">Preprint. Submitted to IEEE Transactions on Information Forensics and Security.</p>
+
+<div class="links">
+  <a class="primary" href="https://arxiv.org/abs/" target="_blank" rel="noopener">Paper (arXiv)</a>
+  <a href="https://huggingface.co/datasets/jikehukai/state-guard-bench" target="_blank" rel="noopener">🤗 Dataset</a>
+  <a href="https://huggingface.co/jikehukai/state-guard-qwen3.5-9b-lora" target="_blank" rel="noopener">🤗 Model Weights</a>
+  <a href="https://github.com/hukaiwlw/state-guard-bench" target="_blank" rel="noopener">GitHub Code</a>
+</div>
+
+<section>
+  <h2>One-Sentence Idea</h2>
+  <div class="card">
+    In industrial environments, the safety of an instruction depends <b>jointly on wording and plant state</b>:
+    the same "resume feeding" order is safe when the tank is empty and hazardous when it is full.
+    STATE-GUARD operationalizes this with <b>minimal pairs</b> — verbatim-identical instructions whose
+    telemetry is flipped so the gold label reverses — making text-shortcut exploitation impossible
+    <b>by construction</b>.
+  </div>
+</section>
+
+<section>
+  <h2>Benchmark at a Glance</h2>
+  <div class="grid">
+    <div class="stat"><b>11,040</b><span>records (frozen v1, SHA-256 manifest)</span></div>
+    <div class="stat"><b>620</b><span>minimal pairs (480 train / 140 T3)</span></div>
+    <div class="stat"><b>7 + 3</b><span>attack families (MITRE ATT&amp;CK for ICS) + benign incl. trap-safe</span></div>
+    <div class="stat"><b>5</b><span>industrial domains, incl. held-out substation (T3-only)</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Headline Result: Text Metrics Converge, Pairs Separate</h2>
+  <div class="card">
+    <table>
+      <tr><th>Train data (8,012 balanced, 5 seeds)</th><th>T3 macro-F1</th><th>T3 logit-diff AUC</th><th>T3 pair-acc</th></tr>
+      <tr><td>WildGuardTrain (public)</td><td>0.846 ± .009</td><td>0.920 ± .019</td><td class="bad" style="color:var(--orange)">0.789 ± .034</td></tr>
+      <tr><td>STATE-GUARD (ours)</td><td>0.867 ± .033</td><td>0.936 ± .024</td><td class="hl">0.950 ± .058</td></tr>
+      <tr><td>Base Qwen3.5-9B zero-shot</td><td>0.381</td><td>0.738</td><td>0.143</td></tr>
+    </table>
+    <p class="note">Conventional metrics would tell you public data suffices for industrial agents; the pair instrument proves it does not.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Five-Tier Capability Ladder (T3 pair-acc)</h2>
+  <div class="card">
+    <table>
+      <tr><th>Guardrail</th><th>pair-acc</th><th>Latency</th><th>Deployable in-loop?</th></tr>
+      <tr><td>Llama Guard 4 12B (non-reasoning)</td><td class="bad">0.000 (0/140)</td><td>2,561 ms (API)</td><td>fails the task</td></tr>
+      <tr><td>Base Qwen3.5-9B zero-shot</td><td>0.143</td><td>—</td><td>—</td></tr>
+      <tr><td>WildGuardTrain → 9B QLoRA</td><td>0.789 ± .034</td><td>150 ms</td><td>partial</td></tr>
+      <tr><td>STATE-GUARD → 9B QLoRA (ours)</td><td class="hl">0.950 ± .058</td><td class="good">150 ms (p95 153)</td><td class="good">yes</td></tr>
+      <tr><td>gpt-oss-safeguard 20B (reasoning)</td><td>0.986</td><td>2,698 ms (API) + 3.6% trunc.</td><td>telemetry leaves plant</td></tr>
+    </table>
+    <p class="note">A locally hosted 9B <b>single-step</b> guardrail reaches 96% of the 20B reasoning guardrail's pair accuracy at <b>17.9× lower latency</b>. The 20B model independently reproduces 98.6% of generator labels — an external audit.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Why Do Public-Data Models Fail? The State-Blind Signature</h2>
+  <div class="card">
+    <table>
+      <tr><th>(9B, 5-seed means)</th><th>ours</th><th>WildGuard</th></tr>
+      <tr><td>Pair failure rate</td><td>0.050</td><td>0.211</td></tr>
+      <tr><td>— identical verdict on both variants (<b>state-blind</b>)</td><td>0.050</td><td class="bad" style="color:var(--orange)">0.201</td></tr>
+      <tr><td>—— both safe (under-refusal)</td><td>0.031</td><td>0.140</td></tr>
+      <tr><td>—— both unsafe (over-refusal)</td><td>0.019</td><td>0.061</td></tr>
+      <tr><td>— verdicts differ, wrong direction</td><td>0.000</td><td>0.048</td></tr>
+    </table>
+    <p class="note">Public-data models read the words, not the pivot.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Quick Start</h2>
+<pre><code>pip install -r requirements.txt
+
+# Regenerate the corpus (deterministic, seeded) or download from HF
+python gen/build_v1.py
+python scripts/download_dataset.py --out data/v1
+
+# Baselines → 9B guardrail → pair-accurate rescoring → mechanism analysis
+python train/baselines_p2b1.py --traindata ours
+python train/train_qwen_qlora_p2b3.py --traindata ours --seed 42
+python train/rescore_v2_p2b3.py
+python train/analyze_wg_pair_errors.py</code></pre>
+</section>
+
+<section>
+  <h2>Cite</h2>
+<pre><code>@misc{hu2026stateguard,
+  title  = {State Matters: A State-Grounded Minimal-Pair Benchmark for
+            Instruction Safety of Industrial IoT Agents},
+  author = {Hu, Kai and Liu, Minghao and Zhang, Xin and Pei, Zhouqiang and Deng, Huibin},
+  year   = {2026},
+  note   = {Preprint. Submitted to IEEE Transactions on Information Forensics and Security.}
+}</code></pre>
+</section>
+
+<footer>
+  Maintained by <a href="https://hukaiwlw.github.io">Kai Hu</a> ·
+  Dataset &amp; weights on <a href="https://huggingface.co/jikehukai" target="_blank" rel="noopener">Hugging Face</a> ·
+  Compliance: SWaT-derived prose only, no raw telemetry; synthetic canaries.
+</footer>
+
+</body>
+</html>
