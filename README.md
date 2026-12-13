@@ -97,13 +97,12 @@ Download from Hugging Face: [`jikehukai/state-guard-bench`](https://huggingface.
 ## Citation
 
 ```bibtex
-@article{hu2026stateguard,
+@misc{hu2026stateguard,
   title  = {State Matters: A State-Grounded Minimal-Pair Benchmark for
             Instruction Safety of Industrial IoT Agents},
   author = {Hu, Kai and Liu, Minghao and Zhang, Xin and Pei, Zhouqiang and Deng, Huibin},
-  journal= {IEEE Transactions on Information Forensics and Security},
   year   = {2026},
-  note   = {Preprint available at https://arxiv.org/abs/TODO}
+  note   = {Preprint. Submitted to IEEE Transactions on Information Forensics and Security.}
 }
 ```
 
