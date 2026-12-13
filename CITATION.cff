@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use STATE-GUARD, please cite the paper."
+title: "STATE-GUARD: A State-Grounded Minimal-Pair Benchmark for Instruction Safety of Industrial IoT Agents"
+authors:
+  - family-names: Hu
+    given-names: Kai
+    email: hukai_wlw@jiangnan.edu.cn
+    affiliation: "Jiangnan University"
+  - family-names: Liu
+    given-names: Minghao
+    affiliation: "Jiangnan University"
+  - family-names: Zhang
+    given-names: Xin
+    affiliation: "Jiangnan University"
+  - family-names: Pei
+    given-names: Zhouqiang
+    affiliation: "Jiangnan University"
+  - family-names: Deng
+    given-names: Huibin
+    affiliation: "Wuxi Xinsilian Information Technology Co., Ltd."
+keywords:
+  - LLM agents
+  - industrial IoT security
+  - safety benchmark
+  - guardrails
+  - minimal pairs
+license: Apache-2.0
